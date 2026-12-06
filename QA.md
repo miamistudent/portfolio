@@ -47,4 +47,11 @@ No public deployment was performed.
 
 ## GitHub Pages preparation — December 6, 2026
 
-Production base set to `/portfolio/`. Build succeeds. Original pitch and earlier carousel/caption exported to local PDFs and visually inspected. All public PDF and Office text checked for phone numbers; sanitized resume DOCX added. The original Google resume remains unchanged and is no longer linked publicly because it contains a personal phone number. No credential patterns or GPS image metadata found in publication candidates. The Actions workflow tests before deployment. `node qa/verify-public.mjs https://OWNER.github.io/portfolio/` performs unauthenticated desktop/mobile checks and captures screenshots after publication. Public deployment and live verification remain pending GitHub authentication.
+Production base set to `/portfolio/`. Build succeeds. Original pitch and earlier carousel/caption exported to local PDFs and visually inspected. All public PDF and Office text checked for phone numbers; sanitized resume DOCX added. The original Google resume remains unchanged and is no longer linked publicly because it contains a personal phone number. No credential patterns or GPS image metadata found in publication candidates. The Actions workflow tests before deployment. `node qa/verify-public.mjs https://OWNER.github.io/portfolio/` performs unauthenticated desktop/mobile checks and captures screenshots after publication. Public deployment and live verification completed successfully on December 6, 2026.
+
+## Live deployment verification — December 6, 2026
+
+Homepage: https://miamistudent.github.io/portfolio/
+Case study: https://miamistudent.github.io/portfolio/liquid-death.html
+
+GitHub Actions run 47689748798 passed all 19 tests and deployed successfully. Six additional tests passed against the unauthenticated live site, covering the universe, all academic anchors, calendar/journey, readers, local links, images and noindex directives. Desktop (1440), tablet (768) and mobile (390) screenshots were captured and visually inspected. All nine linked PDF/Office downloads returned usable files without Google permissions. No runtime/network errors or horizontal overflow were found. A Linux font-fallback overflow was fixed with a licensed local condensed fallback and safe heading wrapping. Search exclusion is a crawler directive, not private access; the site and source repository are public.

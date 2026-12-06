@@ -20,7 +20,7 @@ The complete deployable site is in `dist/`. No backend, API keys, paid services,
 
 ## GitHub Pages
 
-Build with `npm ci && npm run build`, then publish **the contents of `dist/`**, not the source folder. The production Vite base is `/portfolio/`, and browser tests serve the production build at `/portfolio/` to verify repository-subdirectory compatibility. The case study URL is `https://<username>.github.io/<repository>/liquid-death.html`. Pages can serve the output from a deployment branch or a GitHub Actions Pages artifact. No site has been publicly deployed by this overhaul.
+Build with `npm ci && npm run build`, then publish **the contents of `dist/`**, not the source folder. The production Vite base is `/portfolio/`, and browser tests serve the production build at `/portfolio/` to verify repository-subdirectory compatibility. The case study URL is `https://<username>.github.io/<repository>/liquid-death.html`. Pages can serve the output from a deployment branch or a GitHub Actions Pages artifact. The portfolio is deployed at https://miamistudent.github.io/portfolio/ with search-exclusion directives.
 
 ## Architecture
 
