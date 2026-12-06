@@ -164,10 +164,11 @@ test("no WebGL still offers all destination content", async ({ page }) => {
 });
 test("no JavaScript keeps conventional navigation and original deliverables", async ({
   browser,
+  baseURL,
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:4178/portfolio/");
+  await page.goto(baseURL);
   await expect(
     page.getByRole("heading", { name: "A world of possibility." }),
   ).toBeVisible();
@@ -226,7 +227,7 @@ test("all local links, image resources and page anchors resolve under a reposito
         els.map((e) => ({ url: e.href || e.src, tag: e.tagName })),
       )) {
       const url = new URL(item.url);
-      if (url.origin !== "http://127.0.0.1:4178") continue;
+      if (url.origin !== new URL(page.url()).origin) continue;
       if (url.hash && url.pathname === new URL(page.url()).pathname) {
         expect(
           await page
@@ -422,4 +423,11 @@ test("all public pages request exclusion from search results", async ({ page }) 
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow, noarchive");
   }
+});
+
+test("case headings fit when condensed fonts are unavailable", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("liquid-death.html");
+  await page.addStyleTag({ content: ".case h1, .case h2, .case h3 { font-family: Arial, sans-serif !important; }" });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

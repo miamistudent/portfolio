@@ -1,4 +1,9 @@
 @font-face {
+  font-family: PortfolioDisplay;
+  src: url("assets/fonts/Anton-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
   font-family: Portfolio;
   src: local("Helvetica Neue");
   font-display: swap;
@@ -662,7 +667,7 @@ footer .brand {
 .case h3,
 .case-hero h1,
 .campaign-statement {
-  font-family: Impact, "Arial Narrow", Arial, sans-serif;
+  font-family: Impact, PortfolioDisplay, "Arial Narrow", Arial, sans-serif;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: -0.025em;
@@ -861,7 +866,7 @@ footer .brand {
 }
 .stat strong {
   display: block;
-  font-family: Impact, "Arial Narrow", sans-serif;
+  font-family: Impact, PortfolioDisplay, "Arial Narrow", sans-serif;
   font-size: 64px;
   font-weight: 400;
   line-height: 1;
@@ -962,7 +967,7 @@ footer .brand {
 .journey-tabs button:before {
   content: attr(data-step);
   display: block;
-  font-family: Impact, sans-serif;
+  font-family: Impact, PortfolioDisplay, sans-serif;
   font-size: 30px;
   font-weight: 400;
   margin-bottom: 10px;
@@ -1237,7 +1242,7 @@ footer .brand {
 }
 .chart-bars strong {
   font:
-    42px Impact,
+    42px Impact, PortfolioDisplay,
     sans-serif;
   display: block;
   margin-top: 10px;
@@ -2321,3 +2326,6 @@ footer .brand {
     background-image: url("assets/universe-fallback-mobile.webp");
   }
 }
+
+/* Keep long display words readable if a system/web font is unavailable. */
+.case h1, .case h2, .case h3 { overflow-wrap: anywhere; }

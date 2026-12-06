@@ -29,3 +29,7 @@ The supplied coursework does not document every embedded image's upstream owners
 `earth-mobile.webp` and `mars-mobile.webp` are 2048 × 1024 derivatives of the already credited Solar System Scope maps, encoded at WebP quality 87. `universe-fallback-desktop.webp` and `universe-fallback-mobile.webp` are still renders of the new shared scene using those same licensed maps. Existing maps and coursework assets are unchanged.
 
 `AJ-Hill-Resume.pdf` is a local conversion of the current user-supplied Word resume accessible through the Google Docs link, downloaded December 5, 2026. The public PDF omits the phone number; the Google source is unchanged. The former `resume.pdf` is retained intact as an original asset.
+
+## Cross-platform display font fallback
+
+Anton by Vernon Adams, distributed by Google Fonts under the SIL Open Font License. Source: https://github.com/google/fonts/tree/main/ofl/anton . The font and license are bundled in `assets/fonts/`. Existing Impact typography remains preferred; Anton preserves condensed headings on systems without it.
