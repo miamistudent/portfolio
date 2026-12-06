@@ -75,3 +75,7 @@ Planet labels are keyboard-operable native links. Escape returns to the overview
 ## GitHub Pages publication
 
 The deployment workflow builds and runs the complete Chromium test suite before uploading only `dist/` to Pages. Set the repository Pages source to GitHub Actions. Pushes to `main` trigger deployment. Required original pitch, earlier carousel and caption are included as local PDFs, so graders do not need Google Drive access. QA screenshots, backups, dependencies and environment files are excluded from the publication branch.
+
+## Link sharing and search visibility
+
+All HTML pages request `noindex, nofollow, noarchive`. Visitors do not need an account and may forward the link. This is not access control: the site and repository are public, and search engines must honor the directives. GitHub Pages cannot set custom X-Robots-Tag headers on PDF/Office downloads. Do not add sensitive files. No sitemap is published. Crawling is not blocked, so crawlers can read the HTML noindex directive.

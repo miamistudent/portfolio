@@ -416,3 +416,10 @@ test("renderer rests offscreen and context loss retains usable navigation", asyn
   await page.locator('[data-destination="moon"]').click();
   await expect(page.locator("#preview-title")).toHaveText("About me");
 });
+
+test("all public pages request exclusion from search results", async ({ page }) => {
+  for (const path of ["./", "liquid-death.html", "credits.html"]) {
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow, noarchive");
+  }
+});
