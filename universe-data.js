@@ -1,0 +1,58 @@
+export const destinations = {
+  earth: {
+    name: "Earth",
+    title: "Marketing",
+    sub: "A starting point for big ideas.",
+    description:
+      "Audience insight becomes a clear strategy. Explore the research, planning, and creative decisions behind a proposed Liquid Death campaign.",
+    project: "Liquid Death",
+    type: "IMS / ART 392 · CONTENT MARKETING",
+    image: "assets/carousel-5.webp",
+    href: "liquid-death.html",
+    position: [6, 0, 1],
+    radius: 3,
+    map: "8k_earth_daymap.webp",
+  },
+  mars: {
+    name: "Mars",
+    title: "Creative",
+    sub: "Stories made to be felt.",
+    description:
+      "An ordinary accomplishment. A completely unreasonable celebration. Discover the visual direction, storytelling, and original campaign deliverables.",
+    project: "The Dead Serious Break",
+    type: "STORYTELLING · CAMPAIGN CREATIVE",
+    image: "assets/carousel-2.webp",
+    href: "liquid-death.html#creative",
+    position: [19, -5, -24],
+    radius: 1.8,
+    map: "8k_mars.webp",
+  },
+  saturn: {
+    name: "Saturn",
+    title: "Analytics",
+    sub: "Finding the meaning in data.",
+    description:
+      "Explore the search intent, keyword strategy, and proposed measurement plan behind Liquid Death. Historical keyword bands are clearly distinguished from measured campaign results.",
+    project: "Search with purpose",
+    type: "KEYWORD RESEARCH · PROPOSED MEASUREMENT",
+    image: "assets/journey.webp",
+    href: "liquid-death.html#search",
+    position: [22, 10, -30],
+    radius: 2.8,
+    map: "2k_saturn.webp",
+  },
+  moon: {
+    name: "Moon",
+    title: "About me",
+    sub: "A little closer to home.",
+    description:
+      "AJ Hill. Miami University. A curious student connecting digital marketing, creative development, and emerging technology.",
+    project: "Curiosity is my starting point.",
+    type: "EDUCATION · EXPERIENCE · SKILLS",
+    image: "assets/textures/2k_moon.webp",
+    href: "#about",
+    position: [1.6, 5, -1],
+    radius: 0.8,
+    map: "2k_moon.webp",
+  },
+};

@@ -1,0 +1,26 @@
+import { chromium } from "@playwright/test";
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const errors = [];
+page.on("pageerror", (e) => errors.push(e.message));
+page.on("console", (m) => {
+  if (m.type() === "error") errors.push(m.text());
+});
+await page.goto("http://127.0.0.1:5174");
+await page.waitForTimeout(3500);
+await page.screenshot({ path: "qa/home-desktop.png" });
+await page.locator('[data-destination="saturn"]').click();
+await page.waitForTimeout(2500);
+await page.screenshot({ path: "qa/saturn-desktop.png" });
+await page.goto("http://127.0.0.1:5174/liquid-death.html");
+await page.waitForTimeout(1500);
+await page.screenshot({ path: "qa/case-desktop.png" });
+await page.setViewportSize({ width: 390, height: 844 });
+await page.goto("http://127.0.0.1:5174");
+await page.waitForTimeout(1800);
+await page.screenshot({ path: "qa/home-mobile.png", fullPage: true });
+await page.goto("http://127.0.0.1:5174/liquid-death.html");
+await page.waitForTimeout(1200);
+await page.screenshot({ path: "qa/case-mobile.png" });
+console.log(JSON.stringify(errors));
+await browser.close();
