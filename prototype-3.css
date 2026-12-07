@@ -97,7 +97,7 @@
   line-height: 1.6;
   margin-top: 12px;
 }
-.project-index {
+.game-case .project-index {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -212,7 +212,7 @@
 .outcome-grid .image-placeholder {
   min-height: 280px;
 }
-.project-footer {
+.game-case .project-footer {
   display: flex;
   justify-content: space-between;
   gap: 24px;
@@ -259,7 +259,7 @@
   .image-placeholder {
     min-height: 180px;
   }
-  .project-footer {
+  .game-case .project-footer {
     flex-direction: column;
   }
   .game-hero h1 {
