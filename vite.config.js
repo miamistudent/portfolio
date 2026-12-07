@@ -8,6 +8,7 @@ export default defineConfig(({ command }) => ({
       input: {
         home: resolve("index.html"),
         case: resolve("liquid-death.html"),
+        prototype: resolve("prototype-3.html"),
         credits: resolve("credits.html"),
       },
     },

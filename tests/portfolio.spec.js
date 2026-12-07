@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-test("universe renders, all four destinations travel and return", async ({
+test("universe renders, all five destinations travel and return", async ({
   page,
 }) => {
   const errors = [];
@@ -16,6 +16,7 @@ test("universe renders, all four destinations travel and return", async ({
     ["mars", "Creative", "liquid-death.html#creative"],
     ["saturn", "Analytics", "liquid-death.html#search"],
     ["moon", "About me", "#about"],
+    ["forge", "Game design", "prototype-3.html"],
   ]) {
     await page.locator(`[data-destination="${planet}"]`).click();
     await expect(page.locator("#preview-title")).toHaveText(title);
@@ -69,7 +70,6 @@ test("case study preserves all 15 academic index entries and source files", asyn
     "assets/original-pitch.pdf",
     "assets/earlier-carousel.pdf",
     "assets/earlier-caption.pdf",
-    "assets/AJ-Hill-Resume.docx",
   ])
     expect((await request.get(path)).status()).toBe(200);
   await expect(page.locator("#overview")).toContainText(
@@ -129,7 +129,12 @@ test("mobile pages fit the viewport and touch destinations remain accessible", a
   await page.locator('[data-destination="mars"]').click();
   await expect(page.locator("#preview-title")).toHaveText("Creative");
   await page.locator("#return-universe").click();
-  for (const path of ["./", "liquid-death.html", "credits.html"]) {
+  for (const path of [
+    "./",
+    "liquid-death.html",
+    "prototype-3.html",
+    "credits.html",
+  ]) {
     await page.goto(path);
     await page.emulateMedia({ reducedMotion: "reduce" });
     expect(
@@ -186,7 +191,12 @@ test("accessible home, destination, case and reader have no serious violations",
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const path of ["./", "liquid-death.html", "credits.html"]) {
+  for (const path of [
+    "./",
+    "liquid-death.html",
+    "prototype-3.html",
+    "credits.html",
+  ]) {
     await page.goto(path);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
@@ -219,7 +229,12 @@ test("all local links, image resources and page anchors resolve under a reposito
   request,
 }) => {
   const paths = new Set();
-  for (const route of ["./", "liquid-death.html", "credits.html"]) {
+  for (const route of [
+    "./",
+    "liquid-death.html",
+    "prototype-3.html",
+    "credits.html",
+  ]) {
     await page.goto(route);
     for (const item of await page
       .locator("a[href],img[src]")
@@ -243,19 +258,19 @@ test("all local links, image resources and page anchors resolve under a reposito
     expect((await request.get(path)).status(), path).toBe(200);
 });
 
-test("all four planets coexist and spatial labels navigate by keyboard", async ({
+test("all five planets coexist and spatial labels navigate by keyboard", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
   await expect(page.locator("#universe-scene")).toHaveAttribute(
     "data-world-count",
-    "4",
+    "5",
   );
   const overview = await page
     .locator("#universe-scene")
     .getAttribute("data-camera");
-  for (const key of ["earth", "moon", "mars", "saturn"])
+  for (const key of ["earth", "moon", "mars", "saturn", "forge"])
     await expect(page.locator(`[data-planet="${key}"]`)).toBeVisible();
   await page.locator('[data-planet="mars"]').focus();
   await page.keyboard.press("Enter");
@@ -268,7 +283,7 @@ test("all four planets coexist and spatial labels navigate by keyboard", async (
   await expect(page.locator('[data-destination="mars"]')).toBeFocused();
   await expect(page.locator("#universe-scene")).toHaveAttribute(
     "data-world-count",
-    "4",
+    "5",
   );
 });
 
@@ -294,7 +309,7 @@ test("camera travels through intermediate poses and pause settles motion", async
   await expect(host).toHaveAttribute("data-frames", frames);
 });
 
-test("current resume is a local downloadable PDF with a sanitized editable download", async ({
+test("current resume is a local downloadable PDF and no publicly accessible editable copy", async ({
   page,
   request,
 }) => {
@@ -305,12 +320,8 @@ test("current resume is a local downloadable PDF with a sanitized editable downl
   const download = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download resume PDF" }).click();
   expect((await download).suggestedFilename()).toBe("AJ-Hill-Resume.pdf");
-  await expect(
-    page.getByRole("link", { name: "Editable resume DOCX" }),
-  ).toHaveAttribute(
-    "href",
-    "assets/AJ-Hill-Resume.docx",
-  );
+  await expect(page.locator('a[href$="AJ-Hill-Resume.docx"]')).toHaveCount(0);
+  expect((await request.get("assets/AJ-Hill-Resume.docx")).status()).toBe(404);
 });
 
 test("project entry and universe return retain the selected discipline", async ({
@@ -418,16 +429,143 @@ test("renderer rests offscreen and context loss retains usable navigation", asyn
   await expect(page.locator("#preview-title")).toHaveText("About me");
 });
 
-test("all public pages request exclusion from search results", async ({ page }) => {
-  for (const path of ["./", "liquid-death.html", "credits.html"]) {
+test("all public pages request exclusion from search results", async ({
+  page,
+}) => {
+  for (const path of [
+    "./",
+    "liquid-death.html",
+    "prototype-3.html",
+    "credits.html",
+  ]) {
     await page.goto(path);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow, noarchive");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex, nofollow, noarchive",
+    );
   }
 });
 
-test("case headings fit when condensed fonts are unavailable", async ({ page }) => {
+test("case headings fit when condensed fonts are unavailable", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("liquid-death.html");
-  await page.addStyleTag({ content: ".case h1, .case h2, .case h3 { font-family: Arial, sans-serif !important; }" });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.addStyleTag({
+    content:
+      ".case h1, .case h2, .case h3 { font-family: Arial, sans-serif !important; }",
+  });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("Forge opens its own case study and returns to the same destination", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await expect(page.locator('[data-planet="forge"]')).toBeVisible();
+  const forgeMarker = await page.locator('[data-planet="forge"]').boundingBox();
+  await page.mouse.click(
+    forgeMarker.x + forgeMarker.width / 2,
+    forgeMarker.y - 35,
+  );
+  await expect(page.locator("#preview-title")).toHaveText("Game design");
+  await page.keyboard.press("Escape");
+  await page.locator('[data-planet="forge"]').click();
+  await expect(page.locator("#preview-title")).toHaveText("Game design");
+  await page.locator("#preview-link").click();
+  await expect(page).toHaveURL(/prototype-3\.html$/);
+  await expect(
+    page.getByRole("heading", { name: "Prototype 3." }),
+  ).toBeVisible();
+  await expect(page.locator(".draft-notice")).toContainText(
+    "Temporary placeholders",
+  );
+  await page.getByRole("link", { name: "Return to the universe" }).click();
+  await expect(page.locator("#preview-title")).toHaveText("Game design");
+  await expect(page.locator("#universe-scene")).toHaveAttribute(
+    "data-view",
+    "forge",
+  );
+});
+
+test("Prototype 3 content, responsive layout, print control and static fallback", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("prototype-3.html");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    for (const id of [
+      "project-overview",
+      "design-challenge",
+      "design-process",
+      "playtesting",
+      "final-outcome",
+      "reflection",
+    ]) {
+      await expect(page.locator(`#${id}`)).toBeVisible();
+    }
+  }
+  await page.evaluate(() => {
+    window.print = () => {
+      document.body.dataset.printInvoked = "true";
+    };
+  });
+  await page.getByRole("button", { name: "Print / save PDF" }).click();
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-print-invoked",
+    "true",
+  );
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".project-index")).toBeHidden();
+  await expect(page.locator(".image-placeholder").first()).toBeVisible();
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const staticPage = await context.newPage();
+  await staticPage.goto(new URL("prototype-3.html", baseURL).href);
+  await expect(staticPage.locator("#reflection")).toContainText("Placeholder");
+  await expect(staticPage.locator(".iteration")).toHaveCount(2);
+  await context.close();
+});
+
+test("overview planet labels remain separate and accessible across screen sizes", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("./");
+    await expect(page.locator("#universe-scene")).toHaveAttribute(
+      "data-world-count",
+      "5",
+    );
+    const markers = page.locator("[data-planet]");
+    const boxes = [];
+    for (const marker of await markers.all()) {
+      await expect(marker).toBeVisible();
+      boxes.push(await marker.boundingBox());
+    }
+    for (let i = 0; i < boxes.length; i++)
+      for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i],
+          b = boxes[j];
+        expect(
+          a.x + a.width <= b.x ||
+            b.x + b.width <= a.x ||
+            a.y + a.height <= b.y ||
+            b.y + b.height <= a.y,
+        ).toBe(true);
+      }
+  }
 });

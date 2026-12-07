@@ -41,6 +41,20 @@ export const destinations = {
     radius: 2.8,
     map: "2k_saturn.webp",
   },
+  forge: {
+    name: "Forge",
+    title: "Game design",
+    sub: "Designing systems through play.",
+    description:
+      "Prototype 3 — an IMS 212 tabletop racing game case study. Project photographs, iterations, playtest evidence and personal reflection are awaiting AJ’s final materials.",
+    project: "Prototype 3",
+    type: "IMS 212 · GAME & SYSTEMS DESIGN · DRAFT",
+    image: "assets/textures/2k_moon.webp",
+    href: "prototype-3.html",
+    position: [-1.5, -2.5, -4],
+    radius: 1.05,
+    map: "2k_moon.webp",
+  },
   moon: {
     name: "Moon",
     title: "About me",

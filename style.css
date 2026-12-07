@@ -275,8 +275,8 @@ button:disabled {
 }
 .orbit-nav {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px;
 }
 .orbit-nav a {
   position: relative;
@@ -1919,10 +1919,6 @@ footer .brand {
   align-items: flex-start;
   gap: 10px;
 }
-.resume-alternative {
-  font-size: 12px;
-  color: #aebdca;
-}
 .text-link {
   font-size: 14px;
 }
@@ -2329,3 +2325,13 @@ footer .brand {
 
 /* Keep long display words readable if a system/web font is unavailable. */
 .case h1, .case h2, .case h3 { overflow-wrap: anywhere; }
+
+.game-work-link { display: flex; justify-content: space-between; align-items: center; gap: 24px; border-top: 1px solid #ffffff26; padding: 32px 0; margin-top: 24px; }
+.game-work-link small { color: #c8997b; font-size: 11px; letter-spacing: .1em; }
+.game-work-link strong { display: block; font-size: 34px; font-weight: 400; margin: 8px 0; }
+.game-work-link > span > span { color: #aeb9c3; font-size: 14px; }
+@media (min-width: 701px) and (max-width: 1100px) { .orbit-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .game-work-link { align-items: flex-start; flex-direction: column; } }
+/* Empty hero-copy space must not intercept the nearby planet or its label. */
+.hero-copy { pointer-events: none; }
+.hero-copy > * { pointer-events: auto; }

@@ -43,11 +43,16 @@ export function initTransitions() {
         sessionStorage.setItem("portfolio-destination", destination);
       } catch {}
     }
+    if (url.pathname.endsWith("prototype-3.html")) {
+      try {
+        sessionStorage.setItem("portfolio-destination", "forge");
+      } catch {}
+    }
     if (reduce.matches) return;
     e.preventDefault();
     if (leaving) return;
     leaving = true;
-    const isCase = url.pathname.endsWith("liquid-death.html");
+    const isCase = /(?:liquid-death|prototype-3)\.html$/.test(url.pathname);
     cover.style.background = isCase ? "#111210" : "#05080d";
     document.documentElement.classList.add("page-leaving");
     setTimeout(

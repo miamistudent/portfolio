@@ -134,7 +134,11 @@ export async function createUniverse(
           new THREE.SphereGeometry(d.radius, key === "earth" ? 80 : 56, 40),
           new THREE.MeshStandardMaterial({
             map,
-            roughness: key === "earth" ? 0.88 : 1,
+            roughness: key === "earth" ? 0.88 : key === "forge" ? 0.78 : 1,
+            color: key === "forge" ? 0x96847a : 0xffffff,
+            metalness: key === "forge" ? 0.28 : 0,
+            bumpMap: key === "forge" ? map : null,
+            bumpScale: key === "forge" ? 0.045 : 0,
           }),
         );
         surface.rotation.set(0.1, key === "earth" ? 2.9 : 0.8, 0.08);
@@ -167,6 +171,33 @@ export async function createUniverse(
           group.add(clouds, atmosphere(d.radius, "#9dc9ff", 9));
         }
         if (key === "mars") group.add(atmosphere(d.radius, "#bda28c", 2));
+        if (key === "forge") {
+          group.add(atmosphere(d.radius, "#c28660", 1.8));
+          // Narrow concentric lanes evoke a track without becoming a literal prop.
+          const lanes = new THREE.Group();
+          lanes.rotation.set(-1.05, 0.18, 0.38);
+          for (const [inner, outer, color] of [
+            [1.45, 1.57, 0x8e5839],
+            [1.61, 1.77, 0x514b47],
+            [1.81, 1.85, 0xb77b52],
+          ]) {
+            const lane = new THREE.Mesh(
+              new THREE.RingGeometry(d.radius * inner, d.radius * outer, 96),
+              new THREE.MeshStandardMaterial({
+                color,
+                side: THREE.DoubleSide,
+                roughness: 0.75,
+                metalness: 0.35,
+              }),
+            );
+            lane.castShadow = true;
+            lane.receiveShadow = true;
+            lane.userData.destination = key;
+            lanes.add(lane);
+            clickable.push(lane);
+          }
+          group.add(lanes);
+        }
         if (key === "saturn") {
           const geometry = new THREE.RingGeometry(
             d.radius * 1.3,
@@ -263,7 +294,10 @@ export async function createUniverse(
           };
     const d = destinations[key],
       p = new THREE.Vector3(...d.position),
-      distance = Math.max(d.radius * (key === "saturn" ? 6 : 4.1), 6.5);
+      distance = Math.max(
+        d.radius * (["saturn", "forge"].includes(key) ? 6 : 4.1),
+        6.5,
+      );
     return compact()
       ? {
           eye: p.clone().add(new THREE.Vector3(0, 0.6, distance * 1.5)),
@@ -280,7 +314,8 @@ export async function createUniverse(
     height = host.clientHeight;
     renderer.setSize(width, height);
     camera.aspect = width / height;
-    camera.fov = compact() && width > 600 ? 32 : 42;
+    camera.fov =
+      compact() && width > 600 ? 32 : compact() && width < 360 ? 48 : 42;
     camera.updateProjectionMatrix();
     if (travel) travel.kill();
     travel = null;
@@ -371,8 +406,8 @@ export async function createUniverse(
       const radiusPx =
         ((d.radius / -viewPoint.z) * height) /
         (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
-      el.style.left = `${(projected.x * 0.5 + 0.5) * width}px`;
-      el.style.top = `${(-projected.y * 0.5 + 0.5) * height + (compact() && key === "moon" ? -radiusPx - 50 : radiusPx + 8)}px`;
+      el.style.left = `${THREE.MathUtils.clamp((projected.x * 0.5 + 0.5) * width, el.offsetWidth / 2 + 8, width - el.offsetWidth / 2 - 8)}px`;
+      el.style.top = `${(-projected.y * 0.5 + 0.5) * height + (compact() && (key === "moon" || (key === "forge" && width < 360)) ? -radiusPx - 50 : radiusPx + 8)}px`;
     }
   }
   function render(t) {

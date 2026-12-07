@@ -25,7 +25,7 @@ Build with `npm ci && npm run build`, then publish **the contents of `dist/`**, 
 ## Architecture
 
 - `index.html`: accessible homepage, identity, experience, contact and native destination links.
-- `space.js`: accessible destination controls and a dynamically imported scene. `universe-scene.js` keeps all four planets in one persistent world with shared directional light, cloud shadows, a single-scattering atmosphere approximation, shadowed Saturn rings, two depth bands of restrained stars, and interruptible curved camera routes. `universe-data.js` owns the fixed planetary positions and destination content. Distances and rotation are art-directed, not a scientific simulation.
+- `space.js`: accessible destination controls and a dynamically imported scene. `universe-scene.js` keeps all five planets in one persistent world with shared directional light, cloud shadows, a single-scattering atmosphere approximation, shadowed Saturn rings, two depth bands of restrained stars, and interruptible curved camera routes. `universe-data.js` owns the fixed planetary positions and destination content. Distances and rotation are art-directed, not a scientific simulation.
 - `liquid-death.html`: all 15 assignment components, source limitations, original-file downloads and source credits.
 - `case.js`: six-stage journey, four-week calendar, swipeable carousel, keyboard-accessible modal blog/image reader, section navigation and reading progress.
 - `motion.js`: progressive entrance/scroll animations, disabled when reduced motion is preferred. `transitions.js` adds a short fade for local page entry, preserves native navigation fallbacks, and resets correctly on browser Back. Project entry includes a brief camera approach; case-study return links retain the selected discipline.
@@ -38,7 +38,7 @@ React/Astro/React Three Fiber were evaluated but would add a second component/re
 
 ## Accessibility and resilience
 
-Native menu links reach work, about, contact and the resume directly. Planet links work as direct links without JavaScript and become cinematic previews when scripts run. Separate desktop/mobile still renders of the complete universe provide WebGL fallbacks. Reduced-motion preferences and a pause control stop continuous motion; camera transitions are immediate in paused mode. Rendering pauses offscreen and in hidden tabs, device pixel ratio is capped, shadow maps update intermittently, and mobile Earth/Mars maps use 2K textures. The scene code is dynamically loaded while the semantic page remains usable. All four planets load together so they coexist spatially. Paused/reduced-motion views render on demand rather than running a continuous animation loop. Modal readers support Escape, arrow keys, focus containment and focus restoration. Original files remain available without JavaScript.
+Native menu links reach work, about, contact and the resume directly. Planet links work as direct links without JavaScript and become cinematic previews when scripts run. Separate desktop/mobile still renders of the complete universe provide WebGL fallbacks. Reduced-motion preferences and a pause control stop continuous motion; camera transitions are immediate in paused mode. Rendering pauses offscreen and in hidden tabs, device pixel ratio is capped, shadow maps update intermittently, and mobile Earth/Mars maps use 2K textures. The scene code is dynamically loaded while the semantic page remains usable. All five planets load together so they coexist spatially. Paused/reduced-motion views render on demand rather than running a continuous animation loop. Modal readers support Escape, arrow keys, focus containment and focus restoration. Original files remain available without JavaScript.
 
 ## Source integrity
 
@@ -60,11 +60,11 @@ npm run build
 npm test
 ```
 
-Tests cover all four destinations, motion preferences, all 15 assignment index entries, six journey stages, all 12 calendar posts, original-file downloads, carousel/blog controls, focus restoration, mobile overflow, no-JavaScript content, unavailable WebGL, WCAG accessibility scans and local asset/link resolution under a repository base path.
+Tests cover all five destinations, motion preferences, all 15 assignment index entries, six journey stages, all 12 calendar posts, original-file downloads, carousel/blog controls, focus restoration, mobile overflow, no-JavaScript content, unavailable WebGL, WCAG accessibility scans and local asset/link resolution under a repository base path.
 
 Visual QA screenshots and scripts are in `qa/`; they are not included in `dist/`. The original project checkpoint is `backups/portfolio-before-overhaul.tar.gz`.
 
-The primary resume links download `assets/AJ-Hill-Resume.pdf`, converted locally from the current Word document at the supplied Google Docs link. The phone number is omitted to preserve the established public-portfolio privacy preference. The original layout and content otherwise remain intact, and a sanitized editable DOCX download is available beside the PDF; the public Google link was removed because its source contains a phone number. The Google file was not changed. The older `assets/resume.pdf` is preserved among the original assets; the homepage LinkedIn link now matches the current resume.
+The primary resume links download `assets/AJ-Hill-Resume.pdf`, converted locally from the current Word document at the supplied Google Docs link. The phone number is omitted to preserve the established public-portfolio privacy preference. The original layout and content otherwise remain intact, and only the PDF is publicly served; editable source documents are not published. The Google file was not changed. The older `assets/resume.pdf` is preserved among the original assets; the homepage LinkedIn link now matches the current resume.
 
 ## Immersive universe refinement
 
@@ -79,3 +79,7 @@ The deployment workflow builds and runs the complete Chromium test suite before 
 ## Link sharing and search visibility
 
 All HTML pages request `noindex, nofollow, noarchive`. Visitors do not need an account and may forward the link. This is not access control: the site and repository are public, and search engines must honor the directives. GitHub Pages cannot set custom X-Robots-Tag headers on PDF/Office downloads. Do not add sensitive files. No sitemap is published. Crawling is not blocked, so crawlers can read the HTML noindex directive.
+
+## Prototype 3 game design case study
+
+`prototype-3.html` holds the editable case-study text and image slots. See `PROTOTYPE-3-CONTENT.md` for replacement instructions and print guidance. `prototype-3.css` contains the scoped game theme and three-sheet print layout; `prototype-3.js` reuses shared motion/transitions and enables printing. Forge reuses the Moon surface map with a metallic-gray tint, bump shading, copper ring lanes and subtle atmosphere. These are navigational art, not photographs of the game. Original case-study materials are pending, explicitly marked as placeholders.
