@@ -554,3 +554,30 @@
     transform: translate(-50%, -50%) rotate(-90deg) !important;
   }
 }
+
+.game-case .photo-frame.board-photo {
+  aspect-ratio: 3 / 4;
+  max-height: 560px;
+}
+@media print {
+  .game-case .photo-frame.board-photo {
+    aspect-ratio: 4 / 3;
+    max-height: none;
+  }
+  .game-case .hero-image .photo-frame.board-photo {
+    height: 48mm;
+  }
+  .game-case .outcome-grid .photo-frame.board-photo {
+    height: 40mm;
+  }
+}
+@media print {
+  .game-case .event-card-grid .photo-frame {
+    width: 28mm;
+    max-width: 100%;
+    margin: auto;
+  }
+  .game-case .iteration-notes dd {
+    font-size: 8pt;
+  }
+}

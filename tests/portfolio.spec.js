@@ -530,7 +530,7 @@ test("Prototype 3 content, responsive layout, print control and static fallback"
   );
   await page.emulateMedia({ media: "print" });
   await expect(page.locator(".project-index")).toBeHidden();
-  await expect(page.locator(".image-placeholder").first()).toBeVisible();
+  await expect(page.locator(".hero-image img")).toBeVisible();
   const context = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await context.newPage();
   await staticPage.goto(new URL("prototype-3.html", baseURL).href);
@@ -575,7 +575,8 @@ test("game photographs load and link to their original files", async ({
 }) => {
   await page.goto("prototype-3.html");
   const photos = page.locator(".artifact-image");
-  await expect(photos).toHaveCount(6);
+  await expect(photos).toHaveCount(10);
+  await expect(page.locator(".image-placeholder")).toHaveCount(0);
   for (const link of await photos.all()) {
     const img = link.locator("img");
     await img.scrollIntoViewIfNeeded();
@@ -591,6 +592,6 @@ test("game photographs load and link to their original files", async ({
   await photos.first().click();
   const popup = await popupPromise;
   await popup.waitForLoadState();
-  expect(popup.url()).toContain("dashboard-before.jpg");
+  expect(popup.url()).toContain("board-after.jpg");
   await popup.close();
 });

@@ -14,4 +14,5 @@ Only add assets intended to be publicly accessible. The site is link-shareable, 
 
 Six original photographs recovered from AJ’s “Portfolio Progress Checklist” chat are included: dashboard-before.jpg (with exhaustion), dashboard-after.jpg (without exhaustion), and the four named event-card JPGs. Files are unaltered; CSS displays sideways photographs upright. Each photograph links to its original file. The print layout includes the dashboard comparison and compact event-card thumbnails.
 
-Still needed: the original rectangular-board photo (IMG_3185.jpeg) and finished hex-tile setup photo (E941B773-2A8F-4BF9-9A8A-25FC2945028D.jpeg), plus AJ’s design reasoning, playtesting evidence, individual role and reflection. The source chat confirms the board change and removal of exhaustion, but does not establish their outcomes.
+
+Update: AJ supplied both board photographs directly. `board-before.jpg` shows the original index-card layout with event cards laid out; `board-after.jpg` shows the finished hex-tile version. These now fill the hero, board comparison and final outcome. AJ also confirmed the event cards were moved into a draw pile. All photo slots are filled; the remaining placeholders are authored text and evidence.

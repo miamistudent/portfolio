@@ -38,3 +38,5 @@ Forge is a fictional navigation destination. Its surface reuses the credited Sol
 
 ### Prototype 3 photographs
 Six original project photographs supplied by AJ in “Portfolio Progress Checklist”: two player dashboards and four handwritten event cards. Used as supplied in `assets/prototype-3/`; orientation is corrected through CSS without altering the files. Reviewed for visible private contact information and GPS metadata; none found. Board photographs and authored narrative are still pending.
+
+AJ supplied `board-before.jpg` and `board-after.jpg` directly on December 11, 2026, identifying the original index-card layout and finished hex-tile board. They are used without visual alterations in the hero, comparison and outcome sections.

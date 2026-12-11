@@ -69,3 +69,7 @@ Deployment run 47907045221 passed all 22 tests. Five live-site checks passed, in
 Added six authentic photographs from AJ’s source chat: the dashboard before/after exhaustion removal and four event cards. Preserved the original files, displayed sideways photos upright through CSS, and linked each image to its full-size original. Board photos and authored reasoning/results remain clearly pending. No visible contact details or GPS metadata were found in these photos.
 
 Production build passed. Desktop (1440), tablet (768) and mobile (390) captures were visually inspected with all lazy-loaded photos decoded; no overflow or runtime/network errors were observed. The updated draft prints to three A4 pages with the dashboard comparison and four card thumbnails. Added a browser test for image loading, original-file responses and opening the full-size photograph.
+
+## Board photographs — December 11, 2026
+
+All four remaining image slots now use AJ’s supplied finished hex-tile board and original index-card board. Captions record AJ’s confirmation that event cards moved from a laid-out arrangement to a draw pile; no playtest outcome is inferred. Both new originals have no GPS metadata. Production build and four targeted browser checks passed (accessibility, local resources, responsive/print/static behavior, and all ten photo placements with original-file links). Desktop/tablet/mobile screenshots showed no overflow or runtime/network errors. Compact print thumbnails retain the three-page A4 draft after adding board captions.
