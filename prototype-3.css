@@ -455,3 +455,102 @@
     font-size: 8pt;
   }
 }
+
+/* Authentic photographs retain their original files; orientation is presentation only. */
+.game-case .artifact-image {
+  display: block;
+  color: var(--copper);
+  text-decoration: none;
+}
+.game-case .artifact-image:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 5px;
+}
+.game-case .photo-label,
+.game-case .photo-open {
+  display: block;
+  font-size: 13px;
+  padding: 10px 0;
+}
+.game-case .artifact-image:hover .photo-open {
+  text-decoration: underline;
+}
+.game-case .photo-frame {
+  display: block;
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: #222;
+}
+.game-case .photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.game-case .photo-frame.rotate-cw img,
+.game-case .photo-frame.rotate-ccw img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 75%;
+  height: 133.333333%;
+}
+.game-case .photo-frame.rotate-cw img {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.game-case .photo-frame.rotate-ccw img {
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.game-case .component-gallery {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid #ffffff26;
+}
+.game-case .artifact-note {
+  color: #b9c0c5;
+  font-size: 14px;
+  max-width: 650px;
+  margin: 16px 0 24px;
+}
+.game-case .event-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+@media (max-width: 540px) {
+  .game-case .event-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .game-case .component-gallery {
+    margin-top: 4mm;
+    padding-top: 3mm;
+    break-inside: avoid;
+  }
+  .game-case .event-card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3mm;
+  }
+  .game-case .photo-open {
+    display: none;
+  }
+  .game-case .photo-label {
+    font-size: 7pt;
+    padding: 1mm 0;
+  }
+  .game-case .comparison-grid .photo-frame {
+    width: 43mm;
+    margin: auto;
+  }
+  .game-case .artifact-note {
+    font-size: 7pt;
+  }
+  .game-case .photo-frame.rotate-cw img {
+    transform: translate(-50%, -50%) rotate(90deg) !important;
+  }
+  .game-case .photo-frame.rotate-ccw img {
+    transform: translate(-50%, -50%) rotate(-90deg) !important;
+  }
+}

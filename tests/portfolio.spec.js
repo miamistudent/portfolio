@@ -569,3 +569,28 @@ test("overview planet labels remain separate and accessible across screen sizes"
       }
   }
 });
+
+test("game photographs load and link to their original files", async ({
+  page,
+}) => {
+  await page.goto("prototype-3.html");
+  const photos = page.locator(".artifact-image");
+  await expect(photos).toHaveCount(6);
+  for (const link of await photos.all()) {
+    const img = link.locator("img");
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0))
+      .toBe(true);
+    const original = await page.request.get(await link.getAttribute("href"));
+    expect(original.ok()).toBe(true);
+    expect(original.headers()["content-type"]).toContain("image/");
+    await expect(link).toHaveAttribute("target", "_blank");
+  }
+  const popupPromise = page.waitForEvent("popup");
+  await photos.first().click();
+  const popup = await popupPromise;
+  await popup.waitForLoadState();
+  expect(popup.url()).toContain("dashboard-before.jpg");
+  await popup.close();
+});

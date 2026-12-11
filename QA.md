@@ -63,3 +63,9 @@ Added Forge as the fifth persistent scene destination, with a rocky surface and 
 The test suite now contains 22 checks, including Prototype 3 direct access, navigation, print control, static fallback, label separation and the removed editable resume returning 404. Existing Liquid Death content remains unchanged. The two-iteration draft and a temporary four-iteration fixture both printed to three A4 pages; rendered pages were visually inspected. The PDF resume remains downloadable. No lint or type-check scripts are configured in this JavaScript project.
 
 Deployment run 47907045221 passed all 22 tests. Five live-site checks passed, including both case studies, Forge pointer/label selection and return navigation, local links, the PDF download, and HTTP 404 for the removed resume DOCX. Live desktop/tablet/mobile captures showed no overflow or runtime/network errors. A final scoped CSS correction prevents the shared wrap padding from overriding the case-study navigation spacing.
+
+## Prototype 3 source photographs — December 11, 2026
+
+Added six authentic photographs from AJ’s source chat: the dashboard before/after exhaustion removal and four event cards. Preserved the original files, displayed sideways photos upright through CSS, and linked each image to its full-size original. Board photos and authored reasoning/results remain clearly pending. No visible contact details or GPS metadata were found in these photos.
+
+Production build passed. Desktop (1440), tablet (768) and mobile (390) captures were visually inspected with all lazy-loaded photos decoded; no overflow or runtime/network errors were observed. The updated draft prints to three A4 pages with the dashboard comparison and four card thumbnails. Added a browser test for image loading, original-file responses and opening the full-size photograph.

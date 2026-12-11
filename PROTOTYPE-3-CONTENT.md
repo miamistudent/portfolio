@@ -11,3 +11,7 @@ Edit `prototype-3.html`. All case-study content is static HTML; editing it requi
 Use “Print / save PDF” on the case study. The print stylesheet uses three sheets: introduction/overview/challenge; iterations; evidence/outcome/reflection. Choose A4, 100% scale and disable browser headers/footers. Concise content and two to four iterations are supported. Longer text can naturally flow to extra pages; nothing is silently truncated. Inspect the exported PDF after inserting final materials and shorten text or images as needed to stay within two to three pages.
 
 Only add assets intended to be publicly accessible. The site is link-shareable, not access-controlled. The resume is PDF-only; do not restore the removed editable resume file to public assets.
+
+Six original photographs recovered from AJ’s “Portfolio Progress Checklist” chat are included: dashboard-before.jpg (with exhaustion), dashboard-after.jpg (without exhaustion), and the four named event-card JPGs. Files are unaltered; CSS displays sideways photographs upright. Each photograph links to its original file. The print layout includes the dashboard comparison and compact event-card thumbnails.
+
+Still needed: the original rectangular-board photo (IMG_3185.jpeg) and finished hex-tile setup photo (E941B773-2A8F-4BF9-9A8A-25FC2945028D.jpeg), plus AJ’s design reasoning, playtesting evidence, individual role and reflection. The source chat confirms the board change and removal of exhaustion, but does not establish their outcomes.

@@ -19,15 +19,13 @@ for (const [name, width, height] of [
   );
   console.log(
     name,
-    await page
-      .locator("[data-planet]")
-      .evaluateAll((es) =>
-        es.map((e) => ({
-          key: e.dataset.planet,
-          hidden: e.hidden,
-          rect: e.getBoundingClientRect().toJSON(),
-        })),
-      ),
+    await page.locator("[data-planet]").evaluateAll((es) =>
+      es.map((e) => ({
+        key: e.dataset.planet,
+        hidden: e.hidden,
+        rect: e.getBoundingClientRect().toJSON(),
+      })),
+    ),
   );
   await page.screenshot({ path: `qa/prototype-${name}-home.png` });
   await page
@@ -35,6 +33,11 @@ for (const [name, width, height] of [
     .screenshot({ path: `qa/prototype-${name}-stage.png` });
   await page.goto(new URL("prototype-3.html", base).href);
   await page.screenshot({ path: `qa/prototype-${name}-case-viewport.png` });
+  for (const photo of await page.locator(".artifact-image img").all()) {
+    await photo.scrollIntoViewIfNeeded();
+    await photo.evaluate((img) => img.decode());
+  }
+  await page.evaluate(() => scrollTo(0, 0));
   await page.screenshot({
     path: `qa/prototype-${name}-case.png`,
     fullPage: true,

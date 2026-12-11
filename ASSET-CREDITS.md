@@ -35,3 +35,6 @@ The supplied coursework does not document every embedded image's upstream owners
 Anton by Vernon Adams, distributed by Google Fonts under the SIL Open Font License. Source: https://github.com/google/fonts/tree/main/ofl/anton . The font and license are bundled in `assets/fonts/`. Existing Impact typography remains preferred; Anton preserves condensed headings on systems without it.
 
 Forge is a fictional navigation destination. Its surface reuses the credited Solar System Scope Moon map with metallic-gray material, bump shading and a warm tint. Copper orbital lanes are procedural Three.js geometry. No game photographs or project evidence have been generated or invented.
+
+### Prototype 3 photographs
+Six original project photographs supplied by AJ in “Portfolio Progress Checklist”: two player dashboards and four handwritten event cards. Used as supplied in `assets/prototype-3/`; orientation is corrected through CSS without altering the files. Reviewed for visible private contact information and GPS metadata; none found. Board photographs and authored narrative are still pending.
