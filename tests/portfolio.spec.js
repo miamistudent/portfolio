@@ -480,11 +480,9 @@ test("Forge opens its own case study and returns to the same destination", async
   await page.locator("#preview-link").click();
   await expect(page).toHaveURL(/prototype-3\.html$/);
   await expect(
-    page.getByRole("heading", { name: "Prototype 3." }),
+    page.getByRole("heading", { name: "Spooky Road Racers" }),
   ).toBeVisible();
-  await expect(page.locator(".draft-notice")).toContainText(
-    "Temporary placeholders",
-  );
+  await expect(page.locator("#project-overview")).toContainText("AJ Hill");
   await page.getByRole("link", { name: "Return to the universe" }).click();
   await expect(page.locator("#preview-title")).toHaveText("Game design");
   await expect(page.locator("#universe-scene")).toHaveAttribute(
@@ -534,7 +532,8 @@ test("Prototype 3 content, responsive layout, print control and static fallback"
   const context = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await context.newPage();
   await staticPage.goto(new URL("prototype-3.html", baseURL).href);
-  await expect(staticPage.locator("#reflection")).toContainText("Placeholder");
+  await expect(staticPage.locator("#reflection .case-copy")).not.toBeEmpty();
+  await expect(staticPage.locator("main")).not.toContainText("Placeholder");
   await expect(staticPage.locator(".iteration")).toHaveCount(2);
   await context.close();
 });

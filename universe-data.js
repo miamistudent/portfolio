@@ -44,12 +44,12 @@ export const destinations = {
   forge: {
     name: "Forge",
     title: "Game design",
-    sub: "Designing systems through play.",
+    sub: "When is a shortcut worth taking?",
     description:
-      "Prototype 3 — an IMS 212 tabletop racing game case study. Project photographs, iterations, playtest evidence and personal reflection are awaiting AJ’s final materials.",
-    project: "Prototype 3",
-    type: "IMS 212 · GAME & SYSTEMS DESIGN · DRAFT",
-    image: "assets/textures/2k_moon.webp",
+      "In Spooky Road Racers, a faster route can damage your wagon and leave less room for treasure. See how the track, event cards and dashboard evolved.",
+    project: "Spooky Road Racers",
+    type: "GAME & SYSTEMS DESIGN",
+    image: "assets/prototype-3/board-after.jpg",
     href: "prototype-3.html",
     position: [-1.5, -2.5, -4],
     radius: 1.05,

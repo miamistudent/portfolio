@@ -33,7 +33,7 @@
   color: #d8d4cb;
   font-size: 22px;
 }
-.draft-notice {
+.game-intro {
   max-width: 400px;
   font-size: 14px;
   color: #b9c0c5;
@@ -139,7 +139,7 @@
   font-weight: 400;
   line-height: 1.3;
 }
-.placeholder-copy {
+.case-copy {
   color: #b9c0c5;
   font-size: 16px;
   max-width: 850px;
@@ -317,8 +317,8 @@
     font-size: 12pt;
     margin-bottom: 3mm;
   }
-  .draft-notice,
-  .placeholder-copy,
+  .game-intro,
+  .case-copy,
   .evidence-grid p,
   .project-facts dd,
   .iteration-notes dd {
@@ -579,5 +579,62 @@
   }
   .game-case .iteration-notes dd {
     font-size: 8pt;
+  }
+}
+.game-case .game-hero h1 {
+  font-size: clamp(54px, 6.3vw, 94px);
+}
+.game-case .case-copy {
+  line-height: 1.55;
+}
+@media print {
+  .game-case .game-hero h1 {
+    font-size: 32pt;
+  }
+  .game-case .photo-frame.board-photo {
+    background: transparent;
+    aspect-ratio: 3/4;
+    margin: auto;
+  }
+  .game-case .hero-image .photo-frame.board-photo {
+    height: 98mm;
+  }
+  .game-case .outcome-grid .photo-frame.board-photo {
+    height: 82mm;
+  }
+  .game-case .comparison-grid .photo-frame.board-photo {
+    width: 30mm;
+  }
+  .game-case .case-copy,
+  .game-case .game-intro {
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+  .game-case .evidence-grid .case-copy {
+    font-size: 9pt;
+  }
+  .game-case .iteration {
+    margin-top: 2mm;
+    padding-top: 2mm;
+  }
+  .game-case .iteration header {
+    margin-bottom: 1mm;
+  }
+  .game-case .iteration-notes {
+    margin-top: 2mm;
+  }
+  .game-case .artifact-note {
+    display: none;
+  }
+  .game-case .project-image figcaption {
+    margin-top: 1mm;
+  }
+  .game-case .eyebrow,
+  .game-case .project-facts dt,
+  .game-case .iteration-notes dt {
+    color: #834321 !important;
+  }
+  .game-case .game-hero {
+    align-items: center;
   }
 }
